@@ -1,0 +1,6 @@
+#!/bin/sh
+# VLAN 20 - address, gateway and DNS come from OpenWrt DHCP (reserved: 10.19.20.2,
+# needed by the WAN:3000 -> usermachine:3000 port forward on the firewall)
+nohup /bin/sh /shared/lab-dhcp.sh eth0 >/tmp/lab-dhcp.log 2>&1 &
+
+DISPLAY=:1 xfce4-terminal &

@@ -1,0 +1,12 @@
+#!/bin/sh
+ip link set lo up
+ip link set eth0 up
+ip addr replace 10.26.40.201/24 dev eth0 
+ip route replace default via 10.26.40.1 
+
+# Configure DNS
+echo "nameserver 8.8.8.8" > /etc/resolv.conf
+echo "nameserver 1.1.1.1" >> /etc/resolv.conf
+
+
+
